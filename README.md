@@ -141,7 +141,9 @@ on the site.
   its own WebView, which loads only `app/signer/` (built into `android/app/src/main/assets/signer/`,
   served by `WebViewAssetLoader`): no network, no navigation, no dApp, no WalletConnect. Its script
   computes what is signed again from the request with `app/sign-plan.js` (the extension's own file,
-  `ext/sign-plan.js`), refuses what the key never signs (an opaque 32-byte message, another account,
+  `ext/sign-plan.js`: the CI fetches the extension's copy at the commit pinned in `UPSTREAM.json` and fails
+  when they differ; each release's notes give the file's SHA-256, of the source file, not of the bundle that
+  runs), refuses what the key never signs (an opaque 32-byte message, another account,
   typed data for another network, an operation of another UP or EntryPoint), shows the request (for a
   transaction to the UP's Key Manager, what the UP does inside `execute(bytes)`), and answers only a
   moment after it is shown. "Sign" opens the fingerprint or PIN prompt over the window; the key

@@ -44,6 +44,8 @@ const view = (p) => p.evaluate(() => ({ title: document.getElementById("title").
 
 (async () => {
   if (ext) ck("app/sign-plan.js is the extension's own file (ext/sign-plan.js)", sha(ext) === sha(path.join(ROOT, "app/sign-plan.js")), ext);
+  // In CI the extension's copy is fetched at the pinned commit (UPSTREAM.json): missing there is a failure.
+  else if (process.env.CI) ck("app/sign-plan.js against the extension's: the extension's copy is there (UPW_EXTENSION_DIR)", false, "not found");
   else res.push("SKIP app/sign-plan.js against the extension's (no ../up-wallet-extension checkout)");
   const csp = fs.readFileSync(path.join(DIR, "signer.html"), "utf8");
   ck("the window's page: no network (connect-src 'none'), only its own script, no inline script", /default-src 'none'/.test(csp) && /connect-src 'none'/.test(csp) && /script-src 'self'/.test(csp) && !/<script>/.test(csp), csp.match(/<meta http-equiv[^>]+>/));

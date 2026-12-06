@@ -53,6 +53,16 @@ jobs:
           npx --yes playwright@1.56.1 install --with-deps chromium
           npm install --no-save playwright@1.56.1
 
+      # The signing window's plan is one file shared with the browser extension: the extension's copy, at the
+      # commit pinned in UPSTREAM.json, must be the same, or the tests fail (WALLET-BACKLOG 6).
+      - name: The extension's signing file at the pinned commit
+        run: |
+          C=$(node -p "require('./UPSTREAM.json').extension.commit")
+          mkdir -p "$RUNNER_TEMP/upw-ext/ext"
+          curl -fsSL "https://raw.githubusercontent.com/ChainIntegrate/up-wallet-extension/$C/ext/sign-plan.js" -o "$RUNNER_TEMP/upw-ext/ext/sign-plan.js"
+          echo "UPW_EXTENSION_DIR=$RUNNER_TEMP/upw-ext" >> "$GITHUB_ENV"
+          sha256sum "$RUNNER_TEMP/upw-ext/ext/sign-plan.js" app/sign-plan.js
+
       - name: Tests (phone layout, phone key, native features)
         timeout-minutes: 5
         run: npm test
@@ -155,12 +165,15 @@ jobs:
           owner=$(echo "$certs" | grep -m1 'certificate DN' | sed 's/.*DN: //')
           echo "::notice title=Release key::$f signed by $owner, SHA-256 $fp"
           sha=$(sha256sum "$f" | cut -d' ' -f1)
+          plan=$(sha256sum app/sign-plan.js | cut -d' ' -f1)
           {
             echo "UP Wallet for Android $GITHUB_REF_NAME (prototype), built from commit ${GITHUB_SHA::7}."
             echo
             echo "Signed with the release key, certificate SHA-256 \`$fp\`."
             echo
             echo "SHA-256 of the APK (\`up-wallet-$GITHUB_REF_NAME.apk\` and \`up-wallet.apk\` are the same file): \`$sha\`."
+            echo
+            echo "SHA-256 of the signing window's plan, \`app/sign-plan.js\` (the source file, the same as the browser extension's \`ext/sign-plan.js\`): \`$plan\`."
             echo
             echo "Install: open the .apk on the phone and allow installing from that source. The app creates its own phone key; authorize it once on your Universal Profile (on LUKSO with LUKSO's own wallet, on the other networks from the site's Backup page), as the README says: https://github.com/ChainIntegrate/up-wallet-android#readme"
             echo
