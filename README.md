@@ -240,7 +240,7 @@ To take a newer version of the page, change the commit in `UPSTREAM.json`.
 `versionName` is `major.minor.patch`; `versionCode` (in `android/app/build.gradle`) goes up by 1 with
 every published build, whatever the name. The release tag is `v<versionName>`.
 
-- **0.x: prototype.** Installed from the APK on GitHub, outside the Play Store. Today: 0.10.4.
+- **0.x: prototype.** Installed from the APK on GitHub, outside the Play Store. Today: 0.10.5.
 - **patch** (0.8.0 → 0.8.1): fixes and small additions, and a page update from Cross_Chain.
 - **minor** for the intermediate milestones:
   - **0.8.0** (done): call decoding from any verified contract's ABI (Base, Arbitrum One, Arc), contracts
@@ -288,6 +288,12 @@ every published build, whatever the name. The release tag is `v<versionName>`.
     named in the operation, or the UP) (R3); bidi and zero-width characters are shown as `[U+XXXX]` (R8);
     deleting the phone key asks in Android's own dialog, which the page cannot answer (R10); the Gradle
     distribution's SHA-256 is pinned in `gradle-wrapper.properties` (R12); `.gitattributes` keeps LF (R30);
+  - **0.10.5** (patch): page 0.15.0, the backlog batch of 2026-12-06: a verdict in large type at the top
+    of the request window; a message signature said real under "Simulation only"; sign-in messages (SIWE)
+    laid out; the "Every network" view read network by network; an Activity list kept on the device, with
+    explorer links; BENQI's withdrawals decoded, with the UP's limit; a dApp's network switch inside a
+    WalletConnect session asked instead of refused; the gas relay's fee ceiling at 1.5 × the base fee plus
+    the tip;
   - **0.10.x**: aligning the profile from the app; then the Play Store candidate, for the closed test.
 - **1.0.0: first public release on the Play Store**, once all of these hold:
   1. the developer account is verified: an **organization** Play Console account, since Google
